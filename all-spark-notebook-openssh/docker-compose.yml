@@ -6,6 +6,8 @@ services:
       dockerfile: Dockerfile
       args:
         - PASSW=$PASSW
+    env_file:
+      - environment.env
     ports:
       - '8888:8888/tcp'
       - '4040:4040/tcp'
