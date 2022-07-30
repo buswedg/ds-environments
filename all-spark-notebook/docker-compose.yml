@@ -8,6 +8,13 @@ services:
       - '8888:8888/tcp'
       - '4040:4040/tcp'
     working_dir: /home/buswedg/all-spark-notebook
+    environment:
+      CHOWN_HOME: "yes"
+      GRANT_SUDO: "yes"
+      NB_UID: 1000
+      NB_GID: 100
+      NB_USER: buswedg
+      NB_GROUP: buswedg
     user: root
     deploy:
       replicas: 1
