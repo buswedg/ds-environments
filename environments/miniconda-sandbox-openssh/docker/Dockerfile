@@ -30,4 +30,6 @@ RUN conda update -n base conda -y && conda env update
 
 EXPOSE 2299
 
-CMD ./startup.sh
+ADD ./startup.sh .
+
+CMD startup.sh
