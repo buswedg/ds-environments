@@ -32,4 +32,6 @@ EXPOSE 2299
 
 ADD ./startup.sh .
 
+RUN chmod +x ./startup.sh
+
 CMD ["./startup.sh"]
