@@ -6,13 +6,14 @@ services:
       context: .
       dockerfile: ./docker/Dockerfile
       args:
-        - PASSW=$PASSW
+        - PASSW=${PASSW}
     env_file:
       - environment.env
     ports:
-      - "8888:8888"
-    command: 
-      jupyter lab --no-browser --ip=0.0.0.0 --allow-root --NotebookApp.token='local_dev'
+      - '8888:8888/tcp'
+      - '2299:2299'
+    working_dir: /home/buswedg/notebooks
+    user: root
     volumes:
       - ${WORKING_PATH}/data:/data
       - ${WORKING_PATH}/code:/code
