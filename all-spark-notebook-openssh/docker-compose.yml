@@ -12,11 +12,11 @@ services:
       - '8888:8888/tcp'
       - '4040:4040/tcp'
       - '2299:2299'
-    working_dir: /home/buswedg/all-spark-notebook-openssh
+    working_dir: /home/buswedg/notebooks
     user: root
     deploy:
       replicas: 1
       restart_policy:
         condition: on-failure
     volumes:
-      - /mnt/system-pool/working/ds-environments/all-spark-notebook-openssh:/home/buswedg/all-spark-notebook-openssh
+      - ${WORKING_PATH}/notebooks:/home/buswedg/notebooks

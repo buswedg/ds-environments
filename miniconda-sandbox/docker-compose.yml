@@ -1,5 +1,5 @@
 ---
-version: "3.2"
+version: '3.8'
 services:
   python:       
     build: 
@@ -12,6 +12,6 @@ services:
     command: 
       jupyter lab --no-browser --ip=0.0.0.0 --allow-root --NotebookApp.token='local_dev'
     volumes:
-      - ./data:/data
-      - ./code:/code
-      - ./notebooks:/notebooks
+      - ${WORKING_PATH}/data:/data
+      - ${WORKING_PATH}/code:/code
+      - ${WORKING_PATH}/notebooks:/notebooks
