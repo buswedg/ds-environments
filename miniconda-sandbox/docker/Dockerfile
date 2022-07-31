@@ -22,8 +22,6 @@ RUN service ssh start
 
 EXPOSE 8888
 
-CMD ["/usr/sbin/sshd", "-D"]
-
 WORKDIR /home/buswedg/miniconda-sandbox
 
 ADD ./docker/environment.yml .
@@ -32,4 +30,4 @@ RUN conda update -n base conda -y && conda env update
 
 EXPOSE 2299
 
-CMD ["jupyter", "lab", "--no-browser", "--allow-root"]
+CMD ./startup.sh
