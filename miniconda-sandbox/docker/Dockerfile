@@ -24,7 +24,7 @@ EXPOSE 8888
 
 CMD ["/usr/sbin/sshd", "-D"]
 
-WORKDIR /home/miniconda-sandbox
+WORKDIR /home/buswedg/miniconda-sandbox
 
 ADD ./docker/environment.yml .
 

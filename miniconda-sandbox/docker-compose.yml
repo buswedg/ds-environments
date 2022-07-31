@@ -12,7 +12,7 @@ services:
     ports:
       - '8888:8888/tcp'
       - '2299:2299'
-    working_dir: /home/buswedg/notebooks
+    working_dir: /home/buswedg/miniconda-sandbox
     user: root
     volumes:
       - ${WORKING_PATH}/data:/data
