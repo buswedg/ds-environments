@@ -3,8 +3,10 @@ version: '3.8'
 services:
   python:       
     build: 
-      dockerfile: ./docker/Dockerfile
       context: ./
+      dockerfile: ./docker/Dockerfile
+      args:
+        - PASSW=$PASSW
     env_file:
       - environment.env
     ports:
