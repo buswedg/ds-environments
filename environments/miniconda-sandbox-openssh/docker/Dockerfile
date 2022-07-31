@@ -32,4 +32,4 @@ EXPOSE 2299
 
 ADD ./startup.sh .
 
-CMD startup.sh
+ENTRYPOINT ["startup.sh"]
