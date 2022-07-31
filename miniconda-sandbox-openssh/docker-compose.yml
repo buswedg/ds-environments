@@ -7,6 +7,7 @@ services:
       dockerfile: ./docker/Dockerfile
       args:
         - PASSW=${PASSW}
+    container_name: miniconda-sandbox-openssh
     env_file:
       - environment.env
     ports:
