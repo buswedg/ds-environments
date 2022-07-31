@@ -2,23 +2,20 @@
 version: '3.8'
 services:
   spark:
-    image: jupyter/all-spark-notebook:latest
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
     container_name: all-spark-notebook
     ports:
       - '8888:8888/tcp'
       - '4040:4040/tcp'
-    working_dir: /home/buswedg/notebooks
-    environment:
-      CHOWN_HOME: "yes"
-      GRANT_SUDO: "yes"
-      NB_UID: 1000
-      NB_GID: 100
-      NB_USER: buswedg
-      NB_GROUP: buswedg
+    working_dir: /home/all-spark-notebook
+    env_file:
+      - environment.env
     user: root
     deploy:
       replicas: 1
       restart_policy:
         condition: on-failure
     volumes:
-      - ${WORKING_PATH}/notebooks:/home/buswedg/notebooks
+      - ${WORKING_PATH}/notebooks:/home/all-spark-notebook/notebooks

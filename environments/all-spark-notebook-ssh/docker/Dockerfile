@@ -1,20 +1,12 @@
 FROM jupyter/all-spark-notebook:latest
 
-ARG PASSW
-ENV PASSW ${PASSW}
-
 ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
 
+ARG PASSW
+ENV PASSW ${PASSW}
+
 USER root
-
-RUN mkdir -p /tmp/code
-
-WORKDIR /tmp/code
-
-COPY requirements.txt /tmp/code
-
-RUN pip install --no-cache-dir -r requirements.txt
 
 RUN apt-get update && apt-get install -y openssh-server
 RUN mkdir /var/run/sshd
@@ -31,3 +23,11 @@ RUN service ssh start
 EXPOSE 2299
 
 CMD ["/usr/sbin/sshd", "-D"]
+
+RUN mkdir -p /home/all-spark-notebook-ssh
+
+WORKDIR /home/all-spark-notebook-ssh
+
+COPY requirements.txt /home/all-spark-notebook-ssh
+
+RUN pip install --no-cache-dir -r requirements.txt
