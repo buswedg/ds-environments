@@ -8,8 +8,6 @@ ENV PYTHONUNBUFFERED 1
 
 USER root
 
-WORKDIR /home/miniconda-sandbox
-
 RUN apt-get update && apt-get install -y openssh-server
 RUN mkdir /var/run/sshd
 
@@ -26,7 +24,9 @@ EXPOSE 8888
 
 CMD ["/usr/sbin/sshd", "-D"]
 
-ADD ./docker/environment.yml /
+WORKDIR /home/miniconda-sandbox
+
+ADD ./docker/environment.yml .
 
 RUN conda update -n base conda -y && conda env update
 
