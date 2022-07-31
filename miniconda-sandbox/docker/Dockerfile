@@ -8,9 +8,7 @@ ENV PYTHONUNBUFFERED 1
 
 USER root
 
-ADD ./docker/environment.yml /
-
-RUN conda update -n base conda -y && conda env update
+WORKDIR /home/miniconda-sandbox
 
 RUN apt-get update && apt-get install -y openssh-server
 RUN mkdir /var/run/sshd
@@ -24,6 +22,14 @@ RUN sed 's@session\s*required\s*pam_loginuid.so@session optional pam_loginuid.so
 
 RUN service ssh start
 
-EXPOSE 2299
+EXPOSE 8888
 
 CMD ["/usr/sbin/sshd", "-D"]
+
+ADD ./docker/environment.yml /
+
+RUN conda update -n base conda -y && conda env update
+
+EXPOSE 2299
+
+CMD ["jupyter", "lab", "--no-browser", "--allow-root"]
