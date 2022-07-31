@@ -15,6 +15,6 @@ services:
     working_dir: /home/buswedg/miniconda-sandbox
     user: root
     volumes:
-      - ${WORKING_PATH}/data:/data
-      - ${WORKING_PATH}/code:/code
-      - ${WORKING_PATH}/notebooks:/notebooks
+      - ${WORKING_PATH}/data:/home/buswedg/miniconda-sandbox/data
+      - ${WORKING_PATH}/code:/home/buswedg/miniconda-sandbox/code
+      - ${WORKING_PATH}/notebooks:/home/buswedg/miniconda-sandbox/notebooks
