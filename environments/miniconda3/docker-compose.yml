@@ -7,15 +7,15 @@ services:
       dockerfile: ./docker/Dockerfile
       args:
         - PASSW=${PASSW}
-    container_name: miniconda-sandbox
+    container_name: miniconda3
     env_file:
       - environment.env
     ports:
       - '8888:8888/tcp'
       - '2299:2299'
-    working_dir: /home/miniconda-sandbox
+    working_dir: /home/miniconda3
     user: root
     volumes:
-      - ${WORKING_PATH}/data:/home/miniconda-sandbox/data
-      - ${WORKING_PATH}/code:/home/miniconda-sandbox/code
-      - ${WORKING_PATH}/notebooks:/home/miniconda-sandbox/notebooks
+      - ${WORKING_PATH}/data:/home/miniconda3/data
+      - ${WORKING_PATH}/code:/home/miniconda3/code
+      - ${WORKING_PATH}/notebooks:/home/miniconda3/notebooks

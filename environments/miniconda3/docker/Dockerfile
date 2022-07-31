@@ -7,11 +7,11 @@ USER root
 
 RUN apt-get update
 
-RUN mkdir -p /home/miniconda-sandbox
+RUN mkdir -p /home/miniconda3
 
-WORKDIR /home/miniconda-sandbox
+WORKDIR /home/miniconda3
 
-ADD requirements.txt /home/miniconda-sandbox
+ADD requirements.txt /home/miniconda3
 
 RUN pip install --no-cache-dir -r requirements.txt
 

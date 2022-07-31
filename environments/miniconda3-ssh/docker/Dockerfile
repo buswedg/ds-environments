@@ -22,11 +22,11 @@ RUN service ssh start
 
 EXPOSE 2299
 
-RUN mkdir -p /home/miniconda-sandbox-ssh
+RUN mkdir -p /home/miniconda3-ssh
 
-WORKDIR /home/miniconda-sandbox-ssh
+WORKDIR /home/miniconda3-ssh
 
-ADD requirements.txt /home/miniconda-sandbox-ssh
+ADD requirements.txt /home/miniconda3-ssh
 
 RUN pip install --no-cache-dir -r requirements.txt
 

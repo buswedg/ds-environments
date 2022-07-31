@@ -1,0 +1,21 @@
+---
+version: '3.8'
+services:
+  python:
+    build: 
+      context: .
+      dockerfile: ./docker/Dockerfile
+      args:
+        - PASSW=${PASSW}
+    container_name: miniconda3-ssh
+    env_file:
+      - environment.env
+    ports:
+      - '8888:8888/tcp'
+      - '2299:2299'
+    working_dir: /home/miniconda3-ssh
+    user: root
+    volumes:
+      - ${WORKING_PATH}/data:/home/miniconda3-ssh/data
+      - ${WORKING_PATH}/code:/home/miniconda3-ssh/code
+      - ${WORKING_PATH}/notebooks:/home/miniconda3-ssh/notebooks
