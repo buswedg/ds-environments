@@ -5,8 +5,6 @@ ENV PYTHONUNBUFFERED 1
 
 USER root
 
-RUN apt-get update
-
 RUN mkdir -p /home/miniconda3
 
 WORKDIR /home/miniconda3
