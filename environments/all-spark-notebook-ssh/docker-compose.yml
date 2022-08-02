@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: ./docker/Dockerfile
       args:
-        - PASSW=$PASSW
+        - PASSW=${PASSW}
     container_name: all-spark-notebook-ssh
     env_file:
       - environment.env
