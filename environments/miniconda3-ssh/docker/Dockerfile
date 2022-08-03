@@ -8,7 +8,7 @@ ENV PASSW ${PASSW}
 
 USER root
 
-RUN apt-get update && apt-get install -y openssh-server
+RUN apt-get update && apt-get install -y openssh-server net-tools
 RUN mkdir /var/run/sshd
 
 RUN echo "root:$PASSW" | chpasswd
