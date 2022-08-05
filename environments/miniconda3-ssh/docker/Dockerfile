@@ -36,4 +36,4 @@ EXPOSE 8888
 
 COPY startup.sh /home/miniconda3-ssh
 RUN chmod +x /home/miniconda3-ssh/startup.sh
-CMD ["sh", "/home/miniconda3-ssh/startup.sh"]
+ENTRYPOINT ["sh", "/home/miniconda3-ssh/startup.sh"]
