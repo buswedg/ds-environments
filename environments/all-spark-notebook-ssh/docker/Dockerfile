@@ -29,5 +29,4 @@ RUN mkdir -p /home/all-spark-notebook-ssh
 WORKDIR /home/all-spark-notebook-ssh
 
 COPY requirements.txt /home/all-spark-notebook-ssh
-
 RUN pip install --no-cache-dir -r /home/all-spark-notebook-ssh/requirements.txt

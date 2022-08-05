@@ -27,17 +27,13 @@ RUN mkdir -p /home/miniconda3-ssh/working
 WORKDIR /home/miniconda3-ssh/working
 
 COPY requirements.txt /home/miniconda3-ssh
-
 RUN pip install --no-cache-dir -r /home/miniconda3-ssh/requirements.txt
 
 COPY ./docker/environment.yml /home/miniconda3-ssh
-
 RUN conda update -n base conda -y && conda env update --file /home/miniconda3-ssh/environment.yml
 
 EXPOSE 8888
 
 COPY startup.sh /home/miniconda3-ssh
-
 RUN chmod +x /home/miniconda3-ssh/startup.sh
-
-CMD ["/home/miniconda3-ssh/startup.sh"]
+CMD ["/bin/bash", "/home/miniconda3-ssh/startup.sh"]
