@@ -5,9 +5,9 @@ ENV PYTHONUNBUFFERED 1
 
 USER root
 
-RUN mkdir -p /home/all-spark-notebook/working
+RUN mkdir -p /home/all-spark-notebook
 
-WORKDIR /home/all-spark-notebook/working
+WORKDIR /home/all-spark-notebook
 
 COPY requirements.txt /home/all-spark-notebook
 

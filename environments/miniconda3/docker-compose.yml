@@ -16,6 +16,6 @@ services:
     working_dir: /home/miniconda3
     user: root
     volumes:
-      - ${WORKING_PATH}/data:/home/miniconda3/data
-      - ${WORKING_PATH}/code:/home/miniconda3/code
-      - ${WORKING_PATH}/notebooks:/home/miniconda3/notebooks
+      - ${WORKING_PATH}/data:/home/miniconda3/working/data
+      - ${WORKING_PATH}/code:/home/miniconda3/working/code
+      - ${WORKING_PATH}/notebooks:/home/miniconda3/working/notebooks

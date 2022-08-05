@@ -24,9 +24,9 @@ EXPOSE 2299
 
 CMD ["/usr/sbin/sshd", "-D"]
 
-RUN mkdir -p /home/all-spark-notebook-ssh/working
+RUN mkdir -p /home/all-spark-notebook-ssh
 
-WORKDIR /home/all-spark-notebook-ssh/working
+WORKDIR /home/all-spark-notebook-ssh
 
 COPY requirements.txt /home/all-spark-notebook-ssh
 
