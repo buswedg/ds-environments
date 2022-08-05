@@ -8,7 +8,7 @@ ENV PASSW ${PASSW}
 
 USER root
 
-RUN apt-get update && apt-get install -y openssh-server net-tools
+RUN apt-get update && apt-get install -y openssh-server net-tools iputils-ping
 RUN mkdir /var/run/sshd
 
 RUN echo "root:$PASSW" | chpasswd
@@ -24,10 +24,10 @@ EXPOSE 2299
 
 CMD ["/usr/sbin/sshd", "-D"]
 
-RUN mkdir -p /home/all-spark-notebook-ssh
+RUN mkdir -p /home/all-spark-notebook-ssh/working
 
-WORKDIR /home/all-spark-notebook-ssh
+WORKDIR /home/all-spark-notebook-ssh/working
 
 COPY requirements.txt /home/all-spark-notebook-ssh
 
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r /home/all-spark-notebook-ssh/requirements.txt
