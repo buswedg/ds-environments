@@ -6,12 +6,16 @@ services:
       context: .
       dockerfile: ./docker/Dockerfile
     container_name: all-spark-notebook
-    ports:
-      - '8888:8888/tcp'
-      - '4040:4040/tcp'
     working_dir: /home/all-spark-notebook
     env_file:
       - environment.env
+    network_mode: bridge
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    ports:
+      - '8888:8888/tcp'
+      - '4040:4040/tcp'
     user: root
     deploy:
       replicas: 1

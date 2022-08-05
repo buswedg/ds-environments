@@ -8,13 +8,17 @@ services:
       args:
         - PASSW=${PASSW}
     container_name: all-spark-notebook-ssh
+    working_dir: /home/all-spark-notebook-ssh
     env_file:
       - environment.env
+    network_mode: bridge
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
     ports:
       - '8888:8888/tcp'
       - '4040:4040/tcp'
       - '2299:2299'
-    working_dir: /home/all-spark-notebook-ssh
     user: root
     deploy:
       replicas: 1
