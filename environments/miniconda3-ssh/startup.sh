@@ -1,3 +1,2 @@
 #!/bin/bash
-/usr/sbin/sshd -D
-jupyter lab --no-browser --allow-root
+/usr/sbin/sshd -D & jupyter lab --no-browser --allow-root

@@ -10,6 +10,7 @@ services:
     container_name: miniconda3-ssh
     env_file:
       - environment.env
+    command: sh -c "/home/miniconda3-ssh/startup.sh"
     network_mode: bridge
     dns:
       - 8.8.8.8
