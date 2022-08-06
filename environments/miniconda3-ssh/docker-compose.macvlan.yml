@@ -1,0 +1,35 @@
+---
+version: '3.8'
+services:
+  python:
+    build: 
+      context: .
+      dockerfile: ./docker/Dockerfile
+      args:
+        - PASSW=${PASSW}
+    container_name: miniconda3-ssh
+    env_file:
+      - environment.env
+    networks:
+      docker_vlan:
+        ipv4_address: 192.168.1.200
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    working_dir: /home/miniconda3-ssh
+    user: root
+    volumes:
+      - ${WORKING_PATH}/data:/home/miniconda3-ssh/working/data
+      - ${WORKING_PATH}/code:/home/miniconda3-ssh/working/code
+      - ${WORKING_PATH}/notebooks:/home/miniconda3-ssh/working/notebooks
+networks:
+  docker_vlan:
+    name: docker_vlan
+    driver: macvlan
+    driver_opts:
+      parent: enp0s31f6
+    ipam:
+      config:
+        - subnet: "192.168.1.0/24"
+          ip_range: '192.168.1.200/29'
+          gateway: '192.168.1.254'
