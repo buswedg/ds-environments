@@ -35,4 +35,4 @@ RUN conda update -n base conda -y && conda env update --file /home/miniconda3-ss
 EXPOSE 8888
 
 COPY startup.sh /home/miniconda3-ssh
-ENTRYPOINT ["bash", "-c", "/home/miniconda3-ssh/startup.sh"]
+ENTRYPOINT ["sh", "-c", "/home/miniconda3-ssh/startup.sh"]
