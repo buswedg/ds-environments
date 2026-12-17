@@ -1,0 +1,16 @@
+# Secrets & local overrides (templates committed as .env.dist)
+.env
+.env.*
+!.env*.dist
+
+# Runtime working directories & notebooks
+working/
+.ipynb_checkpoints/
+
+# Editor & OS files
+.idea/
+.vscode/
+*.bak
+*.log
+.DS_Store
+Thumbs.db
